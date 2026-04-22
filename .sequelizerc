@@ -1,0 +1,7 @@
+require('ts-node/register');
+const path = require('path');
+
+module.exports = {
+  'config': path.resolve('libs', 'common', 'src', 'database', 'config.js'),
+  'migrations-path': path.resolve('libs', 'common', 'src', 'database', 'migrations'),
+};

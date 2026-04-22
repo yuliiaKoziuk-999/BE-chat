@@ -11,16 +11,23 @@ async function bootstrap() {
     .setTitle('Users Service')
     .setDescription('Документація мікросервісу користувачів')
     .setVersion('1.0')
-    .addTag('users')
+    .addBearerAuth(
+      // <--- THIS PART IS CRITICAL
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'JWT',
+        description: 'Enter JWT token',
+        in: 'header',
+      },
+      'bearer', // This name must match the one in @ApiBearerAuth('bearer') if you specified one
+    )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
-  const port = process.env.PORT ?? 3003;
-  await app.listen(port);
-  console.log(
-    `👤 Users microservice is running on: http://localhost:${port}/api`,
-  );
+  await app.listen(3003);
 }
 bootstrap();

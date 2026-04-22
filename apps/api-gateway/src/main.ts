@@ -12,14 +12,28 @@ async function bootstrap() {
   server.get(
     '/docs',
     swaggerUi.setup(null, {
-      explorer: true, // ← ОЦЕ ОБОВ'ЯЗКОВО — показує dropdown
+      explorer: true,
       swaggerOptions: {
         urls: [
           { url: 'http://localhost:3001/api-json', name: 'Auth Service' },
           { url: 'http://localhost:3002/api-json', name: 'Chat Service' },
           { url: 'http://localhost:3003/api-json', name: 'Users Service' },
         ],
-        urls_primary_name: 'Auth Service',
+        persistAuthorization: true,
+      },
+      customOptions: {
+        authAction: {
+          JWT: {
+            name: 'JWT',
+            schema: {
+              type: 'apiKey',
+              in: 'header',
+              name: 'Authorization',
+              description: 'Type into the box: Bearer <token>',
+            },
+            value: 'Bearer <JWT>',
+          },
+        },
       },
     }),
   );

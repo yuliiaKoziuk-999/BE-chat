@@ -17,6 +17,6 @@ import 'dotenv/config';
       synchronize: false,
     }),
   ],
-  exports: [SequelizeModule], // <--- ОБОВ'ЯЗКОВО ЕКСПОРТУЄМО
+  exports: [SequelizeModule],
 })
 export class CommonModule {}

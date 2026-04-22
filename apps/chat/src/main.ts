@@ -5,7 +5,6 @@ import { ChatModule } from './chat.module';
 async function bootstrap() {
   const app = await NestFactory.create(ChatModule);
 
-  // Дозволяємо CORS, щоб Гейтвей міг забрати JSON
   app.enableCors();
 
   const config = new DocumentBuilder()
@@ -16,7 +15,6 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  // Налаштовуємо шлях /api, щоб був доступний /api-json
   SwaggerModule.setup('api', app, document);
 
   const port = process.env.PORT ?? 3002;

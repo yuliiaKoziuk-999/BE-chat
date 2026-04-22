@@ -17,7 +17,14 @@ export interface UserCreationAttributes {
 
 @Table({
   tableName: 'users',
-  timestamps: true,
+  defaultScope: {
+    attributes: { exclude: ['password'] },
+  },
+  scopes: {
+    withPassword: {
+      attributes: { include: ['password'] },
+    },
+  },
 })
 export class User extends Model<UserAttributes, UserCreationAttributes> {
   @Column({

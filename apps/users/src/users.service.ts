@@ -13,17 +13,14 @@ export class UsersService {
   constructor(@InjectModel(User) private userModel: typeof User) {}
 
   async create(dto: CreateUserDto) {
-    // 1. Перевіряємо, чи імейл вже зайнятий
     const existingUser = await this.userModel.findOne({
       where: { email: dto.email },
     });
 
     if (existingUser) {
-      // Якщо знайшли — кидаємо помилку 409
       throw new ConflictException('User with this email already exists');
     }
 
-    // 2. Якщо все ок — хешуємо пароль
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(dto.password, saltRounds);
 
@@ -33,10 +30,9 @@ export class UsersService {
       name: dto.username,
     });
 
-    const userJson = newUser.get({ plain: true });
-    delete userJson.password;
-
-    return userJson;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, ...userWithoutPassword } = newUser.get({ plain: true });
+    return userWithoutPassword;
   }
 
   async findAll() {
