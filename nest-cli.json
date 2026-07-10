@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "apps/chat-monorepo/src",
+  "sourceRoot": "apps/chat/src",
   "compilerOptions": {
     "deleteOutDir": true,
     "webpack": true,
-    "tsConfigPath": "apps/chat-monorepo/tsconfig.app.json"
+    "tsConfigPath": "apps/chat/tsconfig.app.json"
   },
   "monorepo": true,
-  "root": "apps/chat-monorepo",
+  "root": "apps/chat",
   "projects": {
     "api-gateway": {
       "type": "application",
@@ -35,15 +35,6 @@
       "sourceRoot": "apps/chat/src",
       "compilerOptions": {
         "tsConfigPath": "apps/chat/tsconfig.app.json"
-      }
-    },
-    "chat-monorepo": {
-      "type": "application",
-      "root": "apps/chat-monorepo",
-      "entryFile": "main",
-      "sourceRoot": "apps/chat-monorepo/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/chat-monorepo/tsconfig.app.json"
       }
     },
     "common": {
