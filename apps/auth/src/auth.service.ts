@@ -43,7 +43,6 @@ export class AuthService {
     const { password: _, ...result } = newUser.toJSON();
     return result;
   }
-
   async login(email: string, pass: string): Promise<LoginResponseDto> {
     const user = await this.userModel.scope('withPassword').findOne({
       where: { email },
